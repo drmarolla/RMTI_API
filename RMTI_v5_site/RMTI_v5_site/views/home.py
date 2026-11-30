@@ -88,7 +88,38 @@ def render():
     </div>
     """, unsafe_allow_html=True)
 
-    
+    components.html("""
+    <style>
+      body{margin:0;background:transparent;font-family:sans-serif}
+      .bar{display:inline-flex;align-items:center;gap:14px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.38);padding:10px 18px;border-radius:10px;color:#FFF;font-size:14px;font-weight:700}
+      .btn{background:#1E293B;color:#F8FAFC;border:1px solid #64748B;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all 0.2s ease}
+      .btn:hover{border-color:#38BDF8;color:#FFFFFF;box-shadow:0 0 14px rgba(56,189,248,0.55)}
+      .btn.on{background:#0284C7;border-color:#38BDF8;color:#FFFFFF}
+    </style>
+    <div class="bar">
+      <span>R = <span style="color:#38BDF8">L</span> · <span style="color:#F87171">E</span> · <span style="color:#FBBF24">V</span> · (1 − <span style="color:#34D399">ρ</span>)</span>
+      <button id="t" class="btn" onclick="tog()">🔇 Ambient Sound: Off</button>
+    </div>
+    <script>
+      let ctx=null,g=null,tm=null,on=false;
+      async function tog(){
+        const b=document.getElementById('t');
+        if(!on){
+          on=true; const AC=window.AudioContext||window.webkitAudioContext; ctx=new AC();
+          if(ctx.state==='suspended') await ctx.resume();
+          g=ctx.createGain(); g.gain.setValueAtTime(0.001,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.16,ctx.currentTime+1.5);
+          const f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=760; f.connect(g); g.connect(ctx.destination);
+          [130.81,196.00,293.66,329.63,493.88].forEach((hz,i)=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=i<2?'sine':'triangle';o.frequency.value=hz;og.gain.value=i<2?0.32:0.14;o.connect(og);og.connect(f);o.start();});
+          tm=setInterval(()=>{if(!ctx||!on)return;const n=ctx.currentTime,p=ctx.createOscillator(),pg=ctx.createGain();p.frequency.value=587.33;pg.gain.setValueAtTime(0.001,n);pg.gain.exponentialRampToValueAtTime(0.08,n+0.35);pg.gain.exponentialRampToValueAtTime(0.001,n+0.9);p.connect(pg);pg.connect(f);p.start(n);p.stop(n+0.92);},937);
+          b.classList.add('on'); b.textContent='🔊 Ambient Sound: On';
+        } else {
+          on=false; clearInterval(tm); if(g&&ctx)g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.5); const c=ctx; setTimeout(()=>c&&c.close(),600); ctx=null;
+          b.classList.remove('on'); b.textContent='🔇 Ambient Sound: Off';
+        }
+      }
+    </script>
+    """, height=58)
+
     c1, c2, c3, c4, _ = st.columns([1.5, 1.7, 1.8, 1.8, 2.2])
     if c1.button("Explore the tools", type="primary", use_container_width=True, key="hero_explore"):
         if "calc" in PAGES:
