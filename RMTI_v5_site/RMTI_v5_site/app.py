@@ -9,9 +9,10 @@ st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitoring:", layo
 inject_css()
 st.markdown(
     """
-    <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4);
-                border-left: 4px solid #38BDF8; border-radius: 6px; padding: 8px 14px;
-                margin-bottom: 10px; font-size: 13px; color: #E2E8F0;">
+    <div style="display: inline-block; width: fit-content; max-width: 100%;
+                background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+                border-radius: 999px; padding: 6px 16px; margin-bottom: 12px;
+                font-size: 15px; line-height: 1.4; color: #E2E8F0;">
         📖 <strong style="color: #93C5FD;">Forthcoming Book Companion:</strong>
         Interactive computational companion to <em><strong>Risk by Design</strong></em> (currently in peer review).
     </div>
