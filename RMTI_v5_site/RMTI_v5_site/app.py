@@ -24,7 +24,7 @@ st.markdown(
     <div id="rmti-book-banner" style="display: inline-block; width: fit-content; max-width: 100%;
                 background: #0F172A; border: 1px solid #38BDF8;
                 border-radius: 999px; padding: 9px 20px; margin-bottom: 14px;">
-        <span class="rmti-accent">📖 Forthcoming Book Companion:</span>
+        <span class="rmti-accent">Forthcoming Book Companion:</span>
         Interactive computational companion to <em><strong>Risk by Design</strong></em> (currently in peer review).
     </div>
     """,
