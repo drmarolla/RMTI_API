@@ -9,18 +9,25 @@ st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitoring:", layo
 inject_css()
 st.markdown(
     """
-    <div style="display: inline-block; width: fit-content; max-width: 100%;
-                background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.5);
-                border-radius: 999px; padding: 10px 22px; margin-bottom: 14px;">
-        <strong style="font-size: 16px !important; color: #93C5FD !important;">📖 Forthcoming Book Companion:</strong>
-        <strong style="font-size: 16px !important; color: #FFFFFF !important; font-weight: 400 !important;">Interactive computational companion to</strong>
-        <em style="font-size: 16px !important; color: #FFFFFF !important;"><strong>Risk by Design</strong></em>
-        <strong style="font-size: 16px !important; color: #CBD5E1 !important; font-weight: 400 !important;">(currently in peer review).</strong>
+    <style>
+    #rmti-book-banner, #rmti-book-banner * {
+        color: #FFFFFF !important;
+        font-size: 15px !important;
+        line-height: 1.45 !important;
+        opacity: 1 !important;
+    }
+    #rmti-book-banner .rmti-accent {
+        color: #93C5FD !important;
+        font-weight: 700 !important;
+    }
+    </style>
+    <div id="rmti-book-banner" style="display: inline-block; width: fit-content; max-width: 100%;
+                background: #0F172A; border: 1px solid #38BDF8;
+                border-radius: 999px; padding: 9px 20px; margin-bottom: 14px;">
+        <span class="rmti-accent">📖 Forthcoming Book Companion:</span>
+        Interactive computational companion to <em><strong>Risk by Design</strong></em> (currently in peer review).
     </div>
     """,
-    unsafe_allow_html=True,
-)
-
     unsafe_allow_html=True,
 )
 
