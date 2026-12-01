@@ -7,10 +7,18 @@ from views import author, calculator, cases, developer_api, disaster_sandbox, do
 
 st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitoring:", layout="wide", initial_sidebar_state="expanded")
 inject_css()
-st.info(
-    "📖 **Forthcoming Book Companion:** This platform serves as the interactive computational "
-    "companion to the upcoming book ***Risk by Design*** (currently in peer review)."
+st.markdown(
+    """
+    <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4);
+                border-left: 4px solid #38BDF8; border-radius: 6px; padding: 8px 14px;
+                margin-bottom: 10px; font-size: 13px; color: #E2E8F0;">
+        📖 <strong style="color: #93C5FD;">Forthcoming Book Companion:</strong>
+        Interactive computational companion to <em><strong>Risk by Design</strong></em> (currently in peer review).
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
+
 _NS = "".join(["http://", "www.w3.", "org/2000/svg"])
 _SVG = (
     f'<svg xmlns="{_NS}" viewBox="0 0 260 64" width="260" height="64">'
