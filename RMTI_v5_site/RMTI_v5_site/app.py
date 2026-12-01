@@ -10,11 +10,13 @@ inject_css()
 st.markdown(
     """
     <div style="display: inline-block; width: fit-content; max-width: 100%;
-                background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
-                border-radius: 999px; padding: 6px 16px; margin-bottom: 12px;
-                font-size: 15px; line-height: 1.4; color: #E2E8F0;">
-        📖 <strong style="color: #93C5FD;">Forthcoming Book Companion:</strong>
-        Interactive computational companion to <em><strong>Risk by Design</strong></em> (currently in peer review).
+                background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
+                border-radius: 999px; padding: 10px 22px; margin-bottom: 14px;
+                font-size: 18px !important; line-height: 1.4 !important; color: #F1F5F9 !important;">
+        <span style="font-size: 18px !important;">
+            📖 <strong style="color: #93C5FD; font-size: 18px !important;">Forthcoming Book Companion:</strong>
+            Interactive computational companion to <em style="font-size: 18px !important;"><strong style="font-size: 18px !important;">Risk by Design</strong></em> (currently in peer review).
+        </span>
     </div>
     """,
     unsafe_allow_html=True,
