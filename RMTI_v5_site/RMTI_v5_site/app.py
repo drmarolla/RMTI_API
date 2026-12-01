@@ -1,5 +1,6 @@
 """Risk Mechanism Theory Index (RMTI) - entry point.   streamlit run app.py"""
 import base64
+import os
 import streamlit as st
 from engine import APP_TITLE
 from rmti_ui import inject_css
@@ -7,6 +8,7 @@ from views import author, calculator, cases, developer_api, disaster_sandbox, do
 
 st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitoring:", layout="wide", initial_sidebar_state="expanded")
 inject_css()
+
 st.markdown(
     """
     <style>
@@ -31,7 +33,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-
 _NS = "".join(["http://", "www.w3.", "org/2000/svg"])
 _SVG = (
     f'<svg xmlns="{_NS}" viewBox="0 0 260 64" width="260" height="64">'
@@ -46,6 +47,24 @@ _SVG = (
     '</svg>'
 )
 st.logo("data:image/svg+xml;base64," + base64.b64encode(_SVG.encode()).decode(), size="large")
+
+_VIDEO_PATH = os.path.join(os.path.dirname(__file__), "rmti_logo.mp4")
+if os.path.exists(_VIDEO_PATH):
+    with open(_VIDEO_PATH, "rb") as _vf:
+        _b64_vid = base64.b64encode(_vf.read()).decode()
+    st.sidebar.markdown(
+        f"""
+        <div style="margin: -10px 0 12px 0; border-radius: 10px; overflow: hidden;
+                    border: 1px solid rgba(56, 189, 248, 0.35); background: #000000;
+                    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);">
+            <video autoplay loop muted playsinline style="width: 100%; display: block; pointer-events: none;">
+                <source src="data:video/mp4;base64,{_b64_vid}" type="video/mp4">
+            </video>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 st.markdown("""
 <style>
 @keyframes rmtiPulse {
@@ -163,7 +182,9 @@ PG = {
     "refs": P(docs.references, "References and disclaimer", "menu_book", "references"),
     "api": P(developer_api.render, "Developer API", "code", "developer-api"),
 }
+
 home.PAGES = PG
+
 pg = st.navigation({
     "": [PG["home"]],
     "Clinical calculators": [PG["calc"], PG["hccs"], PG["hcct"]],
@@ -173,14 +194,3 @@ pg = st.navigation({
     "Oncology case studies": [PG["liver"], PG["lung"], PG["breast"], PG["johnson"]],
     "Disaster science case studies": [PG["lagos"], PG["lilongwe"], PG["bamako"], PG["nairobi"], PG["dar"], PG["lusaka"], PG["urban"]],
     "Publications & Author": [PG["pubs"], PG["bio"]],
-    "Documentation": [PG["method"], PG["steps"], PG["refs"]],
-    "Platform": [PG["api"]],
-})
-_, b0, b1, b2 = st.columns([3, 2, 1.5, 2])
-if b0.button("Watch the case study", width="stretch", key="top_case"):
-    case_study_dialog()
-if b1.button("Developer API", width="stretch", key="top_dev"):
-    st.switch_page(PG["api"])
-if b2.button("Request API access", type="primary", width="stretch", key="top_req"):
-    developer_api.request_access_dialog()
-pg.run()
