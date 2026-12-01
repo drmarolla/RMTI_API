@@ -1,0 +1,57 @@
+[
+  {
+    "clip": 1,
+    "video_s": 7.93,
+    "narration_s": 6.53,
+    "final_s": 7.04,
+    "action": "trim",
+    "slow": 1.0,
+    "atempo": 1.0,
+    "hold": 0.0,
+    "flag": ""
+  },
+  {
+    "clip": 2,
+    "video_s": 7.93,
+    "narration_s": 6.19,
+    "final_s": 6.71,
+    "action": "trim",
+    "slow": 1.0,
+    "atempo": 1.0,
+    "hold": 0.0,
+    "flag": ""
+  },
+  {
+    "clip": 3,
+    "video_s": 7.93,
+    "narration_s": 4.13,
+    "final_s": 4.62,
+    "action": "trim",
+    "slow": 1.0,
+    "atempo": 1.0,
+    "hold": 0.0,
+    "flag": ""
+  },
+  {
+    "clip": 4,
+    "video_s": 7.93,
+    "narration_s": 7.55,
+    "final_s": 8.04,
+    "action": "stretch",
+    "slow": 1.0151,
+    "atempo": 1.0,
+    "hold": 0.0,
+    "flag": ""
+  },
+  {
+    "clip": 5,
+    "video_s": 4.03,
+    "narration_s": 10.84,
+    "final_s": 10.38,
+    "action": "stretch+hold",
+    "slow": 1.2,
+    "atempo": 1.1,
+    "hold": 5.517,
+    "flag": "NEEDS ATTENTION"
+  }
+]

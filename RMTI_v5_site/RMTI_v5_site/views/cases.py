@@ -6,10 +6,17 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 import content
-from engine import core, short
+import media3d
+from engine import TIER_BANDS, TIER_LABELS, core, short
 from rmti_ui import add_tier_bands, badge, card, disclaimer, page_header, style_fig
 
 RAW_VIDEOS = "".join(["https://raw.", "githubusercontent.", "com/drmarolla/RMTI_API/main/assets/videos"])
+
+try:                                        # verified citations, narrated scenario values and chapter captions
+    import content_oncology as CO
+    CO.apply(content)
+except ImportError:                         # pragma: no cover  (file not copied yet: the page keeps its old content)
+    CO = None
 
 STUDIO_CLIPS = {
     "liver": (
@@ -99,9 +106,36 @@ def _dual_layer_panel(key, r_before=None, r_after=None):
         st.write(outcome_text)
 
 
+def _narrated_player(key, label):
+    """The 3D clip, its narration and chapter buttons that jump both. False means 'not available, use the fallback'."""
+    m = media3d.media(key)
+    if not (m["ready"] and CO is not None and key in CO.CHAPTERS):
+        return False
+    try:
+        from rmti_player import case_player
+        sc = CO.scenario(key)
+        ch = CO.CHAPTERS[key]
+        case_player(
+            title=f"{content.CASES[key]['title']}: from tumor events to trajectory",
+            kicker="Oncology case study \u00b7 Main 3D + 2D",
+            rho_now=sc["rho_now"], rho_after=sc["rho_after"], IR=sc["IR"],
+            tier_bands=TIER_BANDS, tier_labels=TIER_LABELS,
+            chapters=[(k, cap) for k, _t, cap, _ev in ch],
+            factors=[(k, t, ev) for k, t, _cap, ev in ch if k in ("L", "E", "V", "rho")],
+            video=m["urls"]["video"], audio=m["urls"]["audio"], cues_url=m["urls"]["cues"],
+            note="Scenario values (tag S) back-solved from the narrated R values; the cited figures are published aggregates. "
+                 "Research prototype, not a medical device.",
+            height=720)
+        return True
+    except Exception as exc:                # noqa: BLE001  never take the whole page down for a player problem
+        st.caption(f"Narrated player unavailable ({type(exc).__name__}); showing the standard panel.")
+        return False
+
+
 def _video(key, label):
     c = content.CASES.get(key, {})
-    _dual_layer_panel(key, c.get("r_before"), c.get("r_after"))
+    if not _narrated_player(key, label):
+        _dual_layer_panel(key, c.get("r_before"), c.get("r_after"))
     f = content.find_media(key)
     if f and content.find_captions(f):
         cap = content.find_captions(f)
@@ -221,6 +255,12 @@ def urban_page():
 
 def videos_page():
     page_header("Video library", "Narrated walkthroughs of the framework and the case studies.", "Case studies")
+    sets = [m for m in media3d.all_media() if m["ready"]]
+    if sets:
+        st.subheader("Narrated 3D walkthroughs")
+        for m in sets:
+            st.markdown(f"**{m['title']}** \u00b7 {m['total_seconds']:.0f} s")
+            st.video(m["paths"]["narrated"] or m["urls"]["narrated"])
     for f in content.all_videos():
         st.subheader(os.path.basename(f))
         st.video(f)
