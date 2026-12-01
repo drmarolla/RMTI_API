@@ -194,3 +194,16 @@ pg = st.navigation({
     "Oncology case studies": [PG["liver"], PG["lung"], PG["breast"], PG["johnson"]],
     "Disaster science case studies": [PG["lagos"], PG["lilongwe"], PG["bamako"], PG["nairobi"], PG["dar"], PG["lusaka"], PG["urban"]],
     "Publications & Author": [PG["pubs"], PG["bio"]],
+    "Documentation": [PG["method"], PG["steps"], PG["refs"]],
+    "Platform": [PG["api"]],
+})
+
+_, b0, b1, b2 = st.columns([3, 2, 1.5, 2])
+if b0.button("Watch the case study", width="stretch", key="top_case"):
+    case_study_dialog()
+if b1.button("Developer API", width="stretch", key="top_dev"):
+    st.switch_page(PG["api"])
+if b2.button("Request API access", type="primary", width="stretch", key="top_req"):
+    developer_api.request_access_dialog()
+
+pg.run()
