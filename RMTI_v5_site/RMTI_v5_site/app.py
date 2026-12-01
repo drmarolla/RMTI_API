@@ -4,6 +4,7 @@ import os
 import streamlit as st
 from engine import APP_TITLE
 from rmti_ui import inject_css
+import rmti_logo
 from views import author, calculator, cases, developer_api, disaster_sandbox, docs, hcc_surveillance, hcc_treatment, home, library, live_matrix, matrix4d, models3d, sandbox, urban_cases
 
 st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitoring:", layout="wide", initial_sidebar_state="expanded")
@@ -33,20 +34,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-_NS = "".join(["http://", "www.w3.", "org/2000/svg"])
-_SVG = (
-    f'<svg xmlns="{_NS}" viewBox="0 0 260 64" width="260" height="64">'
-    '<circle cx="32" cy="32" r="25" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="2.4"/>'
-    '<circle cx="32" cy="32" r="20" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-dasharray="4 3"/>'
-    '<rect x="20" y="28" width="5.5" height="16" rx="2.5" fill="#93C5FD"/>'
-    '<rect x="29.25" y="19" width="5.5" height="25" rx="2.5" fill="#38BDF8"/>'
-    '<rect x="38.5" y="23" width="5.5" height="21" rx="2.5" fill="#FFFFFF"/>'
-    '<text x="68" y="31" font-family="Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="1.4" fill="#FFFFFF">RMTI</text>'
-    '<text x="69" y="45" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.6" fill="#E2E8F0">RISK MECHANISM</text>'
-    '<text x="69" y="56" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.6" fill="#93C5FD">THEORY INDEX</text>'
-    '</svg>'
-)
-st.logo("data:image/svg+xml;base64," + base64.b64encode(_SVG.encode()).decode(), size="large")
+rmti_logo.install()          # animated, clickable logo (bars L/E/V rise, resilience ring closes)
 
 _VIDEO_PATH = os.path.join(os.path.dirname(__file__), "rmti_logo.mp4")
 if os.path.exists(_VIDEO_PATH):
@@ -65,24 +53,6 @@ if os.path.exists(_VIDEO_PATH):
         unsafe_allow_html=True,
     )
 
-st.markdown("""
-<style>
-@keyframes rmtiPulse {
-  0%, 100% { filter: drop-shadow(0 0 3px rgba(56,189,248,0.35)); }
-  50% { filter: drop-shadow(0 0 8px rgba(56,189,248,0.75)); }
-}
-[data-testid="stSidebarHeader"] { padding-top: 10px !important; padding-bottom: 10px !important; }
-[data-testid="stSidebarHeader"] img, [data-testid="stLogo"] {
-  height: 54px !important; width: auto !important; max-width: 245px !important;
-  cursor: pointer !important; transition: transform 0.25s ease, filter 0.25s ease !important;
-  animation: rmtiPulse 4s ease-in-out infinite;
-}
-[data-testid="stSidebarHeader"] img:hover, [data-testid="stLogo"]:hover {
-  transform: scale(1.06) !important;
-  filter: drop-shadow(0 0 14px rgba(56,189,248,1)) drop-shadow(0 0 4px rgba(255,255,255,0.8)) !important;
-}
-</style>
-""", unsafe_allow_html=True)
 
 
 def P(fn, title, icon, slug, default=False):

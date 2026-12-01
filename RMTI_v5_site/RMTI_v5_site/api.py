@@ -20,6 +20,12 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 import content
+import media3d
+try:                                   # same narrated values and verified citations the site shows
+    import content_oncology
+    content_oncology.apply(content)
+except ImportError:
+    pass
 from engine import DISCLAIMER, ENGINE_VERSION, core, elas, hcc
 
 API_VERSION = "2.0.0"
@@ -240,6 +246,16 @@ def risk_sens(req: SensRequest, client: dict = Depends(authenticate)):
 
 
 # ----------------------------------------------------------------------------- case studies
+def _narrated(slug: str):
+    """Narrated 3D clip set for a cancer case study (see GET /v1/media/{slug} for the chapter captions)."""
+    if slug not in media3d.SETS:
+        return None
+    m = media3d.media(slug)
+    return {"ready": m["ready"], "total_seconds": m["total_seconds"],
+            "chapters": [{"key": c["key"], "start_s": c["start_s"], "length_s": c["length_s"]} for c in m["chapters"]],
+            "urls": m["urls"] if m["ready"] else None, "detail": f"/v1/media/{slug}"}
+
+
 def _case(slug: str) -> dict:
     if slug in content.CASES:
         c = content.CASES[slug]
@@ -251,6 +267,7 @@ def _case(slug: str) -> dict:
                          "note": f"Synthetic illustration, R falls {c['change']}. Not a prediction."},
                 "references": [{"citation": a, "url": b, "type": k} for a, b, k in c["refs"]],
                 "video": {"available": bool(vid), "file": vid and __import__("os").path.basename(vid), "captions": bool(vid and content.find_captions(vid))},
+"narrated_3d": _narrated(slug),
                 "disclaimer": DISCLAIMER}
     if slug == "six-cities":
         ranked = core.rank_cohort({k: {x: v[x] for x in ("N", "L", "E_sel", "V", "rho_now", "C", *(["rho_after"] if "rho_after" in v else []))} for k, v in content.SIX_CITIES.items()})
@@ -277,3 +294,7 @@ def cases_list(client: dict = Depends(authenticate)):
 @app.get("/v1/cases/{slug}", tags=["Case studies"], summary="One case study with stages, mapping, trajectory and references")
 def case_detail(slug: str, client: dict = Depends(authenticate)):
     return _case(slug)
+
+# ----------------------------------------------------------------------------- narrated 3D clips
+from api_media import build_router as build_media_router
+app.include_router(build_media_router(authenticate, ApiError))
