@@ -7,7 +7,10 @@ from views import author, calculator, cases, developer_api, disaster_sandbox, do
 
 st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitoring:", layout="wide", initial_sidebar_state="expanded")
 inject_css()
-
+st.info(
+    "📖 **Forthcoming Book Companion:** This platform serves as the interactive computational "
+    "companion to the upcoming book ***Risk by Design*** (currently in peer review)."
+)
 _NS = "".join(["http://", "www.w3.", "org/2000/svg"])
 _SVG = (
     f'<svg xmlns="{_NS}" viewBox="0 0 260 64" width="260" height="64">'
