@@ -9,18 +9,26 @@ st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitoring:", layo
 inject_css()
 st.markdown(
     """
-    <div style="display: inline-block; width: fit-content; max-width: 100%;
-                background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
-                border-radius: 999px; padding: 10px 22px; margin-bottom: 14px;
-                font-size: 18px !important; line-height: 1.4 !important; color: #F1F5F9 !important;">
-        <span style="font-size: 18px !important;">
-            📖 <strong style="color: #93C5FD; font-size: 18px !important;">Forthcoming Book Companion:</strong>
-            Interactive computational companion to <em style="font-size: 18px !important;"><strong style="font-size: 18px !important;">Risk by Design</strong></em> (currently in peer review).
+    <div style="display: table; margin: 0 auto 16px auto; max-width: 95%;
+                background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.45);
+                border-radius: 999px; padding: 10px 24px; text-align: center;">
+        <span style="font-size: 17px !important; color: #93C5FD !important; font-weight: 700 !important;">
+            📖 Forthcoming Book Companion:
+        </span>
+        <span style="font-size: 17px !important; color: #F1F5F9 !important; font-weight: 400 !important;">
+            Interactive computational companion to
+        </span>
+        <span style="font-size: 17px !important; color: #FFFFFF !important; font-weight: 700 !important; font-style: italic !important;">
+            Risk by Design
+        </span>
+        <span style="font-size: 17px !important; color: #CBD5E1 !important; font-weight: 400 !important;">
+            (currently in peer review).
         </span>
     </div>
     """,
     unsafe_allow_html=True,
 )
+
 
 _NS = "".join(["http://", "www.w3.", "org/2000/svg"])
 _SVG = (
