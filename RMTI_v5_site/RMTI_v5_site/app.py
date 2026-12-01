@@ -9,23 +9,18 @@ st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitoring:", layo
 inject_css()
 st.markdown(
     """
-    <div style="display: table; margin: 0 auto 16px auto; max-width: 95%;
-                background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.45);
-                border-radius: 999px; padding: 10px 24px; text-align: center;">
-        <span style="font-size: 17px !important; color: #93C5FD !important; font-weight: 700 !important;">
-            📖 Forthcoming Book Companion:
-        </span>
-        <span style="font-size: 17px !important; color: #F1F5F9 !important; font-weight: 400 !important;">
-            Interactive computational companion to
-        </span>
-        <span style="font-size: 17px !important; color: #FFFFFF !important; font-weight: 700 !important; font-style: italic !important;">
-            Risk by Design
-        </span>
-        <span style="font-size: 17px !important; color: #CBD5E1 !important; font-weight: 400 !important;">
-            (currently in peer review).
-        </span>
+    <div style="display: inline-block; width: fit-content; max-width: 100%;
+                background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.5);
+                border-radius: 999px; padding: 10px 22px; margin-bottom: 14px;">
+        <strong style="font-size: 16px !important; color: #93C5FD !important;">📖 Forthcoming Book Companion:</strong>
+        <strong style="font-size: 16px !important; color: #FFFFFF !important; font-weight: 400 !important;">Interactive computational companion to</strong>
+        <em style="font-size: 16px !important; color: #FFFFFF !important;"><strong>Risk by Design</strong></em>
+        <strong style="font-size: 16px !important; color: #CBD5E1 !important; font-weight: 400 !important;">(currently in peer review).</strong>
     </div>
     """,
+    unsafe_allow_html=True,
+)
+
     unsafe_allow_html=True,
 )
 
