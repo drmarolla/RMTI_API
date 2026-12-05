@@ -18,7 +18,14 @@ OUTCOME_SERIES = [
     ("01", "Why test an index?", "Abstract, Sec. 1 Introduction, Sec. 2 Data sources",
      "An earlier case study scored four breast cancer subtypes from a review, which proves little. A fair test freezes those scores "
      "and compares them with outside outcomes: the SEER registry, Nelson 2022 and McCarthy 2020."),
-] + [(f"{i:02d}", None, None, None) for i in range(2, 11)]
+    ("02", "The outcome test", "Sec. 3 Methods, Sec. 4.1 Rank test, Sec. 4.2 Magnitude test",
+     "The scores were fixed first and mapped to registry groups. RMTI's order matches the five-year survival shortfall "
+     "(rank correlation 0.949) and fits adjusted hazard ratios less well (0.632). Magnitudes still need work."),
+    ("03", "What the test exposed", "Sec. 4.3-4.6 Results, Sec. 5 Gaps found",
+     "The test exposed six gaps in RMTI and three in conventional risk models."),
+    ("04", "Limits and what comes next", "Sec. 6 Limitations, Sec. 7 Conclusion",
+     "What this first screen can and cannot show, and the next step."),
+]
 
 OUTCOME_REFS = [
     ("Nelson DR, Brown J, Morikawa A, Method M. Breast cancer-specific mortality in early breast cancer as defined by high-risk clinical and pathologic characteristics. PLoS ONE 2022;17(2):e0264637.",
@@ -202,6 +209,19 @@ def _video(key, label):
             st.download_button("Download closed captions (.vtt)", fh.read(), os.path.basename(cap), "text/vtt", key=f"vtt_{key}")
 
 
+def _series_banner():
+    """Slim pointer to the Video library, shown at the top of the liver and lung pages."""
+    with st.container(border=True):
+        a, b = st.columns((4, 1.2), vertical_alignment="center")
+        a.markdown("**New: Outcome validation series.** Four short videos test RMTI against real breast cancer outcomes "
+                   "(SEER, Nelson 2022, McCarthy 2020), ahead of the preprint.")
+        try:
+            from views import home
+            b.page_link(home.PAGES["videos"], label="Watch Video 1", icon=":material/play_circle:")
+        except Exception:                   # never take a case page down for a link
+            b.caption("See Case studies > Video library")
+
+
 def _refs(key):
     rows = []
     refs = list(content.CASES[key]["refs"])
@@ -240,6 +260,8 @@ def _hcc_guidance_tab():
 def case_page(key):
     c = content.CASES[key]
     page_header(f"{c['title']}: from tumor events to trajectory", f"Published case study: {c['study']}. {c['finding']}", "Oncology case studies")
+    if key in ("liver", "lung"):
+        _series_banner()
     names = ["3D + 2D Mechanism", "Tumor stages", "RMTI assessment", "Trajectory"]
     if key == "liver":
         names.append("Surveillance guidance")
@@ -324,8 +346,8 @@ def urban_page():
 def videos_page():
     page_header("Video library", "Narrated walkthroughs of the framework and the case studies.", "Case studies")
     st.subheader("Outcome validation series: testing RMTI against real outcomes")
-    st.caption("Ten short videos that follow the preprint. Videos appear here as they are released.")
-    st.caption("Page build 2026-12-05-a")          # if you can read this line on the live site, this file is the one running
+    st.caption("Four short videos that follow the preprint. Videos appear here as they are released.")
+    st.caption("Page build 2026-12-05-c")          # if you can read this line on the live site, this file is the one running
     _outcome_series()
     sets = [m for m in media3d.all_media() if m["ready"]]
     if sets:
