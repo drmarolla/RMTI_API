@@ -325,6 +325,7 @@ def videos_page():
     page_header("Video library", "Narrated walkthroughs of the framework and the case studies.", "Case studies")
     st.subheader("Outcome validation series: testing RMTI against real outcomes")
     st.caption("Ten short videos that follow the preprint. Videos appear here as they are released.")
+    st.caption("Page build 2026-12-05-a")          # if you can read this line on the live site, this file is the one running
     _outcome_series()
     sets = [m for m in media3d.all_media() if m["ready"]]
     if sets:
