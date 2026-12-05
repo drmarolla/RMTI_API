@@ -12,6 +12,65 @@ from rmti_ui import add_tier_bands, badge, card, disclaimer, page_header, style_
 
 RAW_VIDEOS = "".join(["https://raw.", "githubusercontent.", "com/drmarolla/RMTI_API/main/assets/videos"])
 
+# ---- Outcome-validation series (preprint companion videos). Files live in RMTI_v5_site/media, e.g.
+#      rmti_outcome_01_why_test_an_index.mp4 + rmti_outcome_01_why_test_an_index.vtt (same name, captions). -------------
+OUTCOME_SERIES = [
+    ("01", "Why test an index?", "Abstract, Sec. 1 Introduction, Sec. 2 Data sources",
+     "An earlier case study scored four breast cancer subtypes from a review, which proves little. A fair test freezes those scores "
+     "and compares them with outside outcomes: the SEER registry, Nelson 2022 and McCarthy 2020."),
+] + [(f"{i:02d}", None, None, None) for i in range(2, 11)]
+
+OUTCOME_REFS = [
+    ("Nelson DR, Brown J, Morikawa A, Method M. Breast cancer-specific mortality in early breast cancer as defined by high-risk clinical and pathologic characteristics. PLoS ONE 2022;17(2):e0264637.",
+     "https://doi.org/10.1371/journal.pone.0264637", "Peer-reviewed"),
+    ("National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer Subtypes.", "https://seer.cancer.gov/statfacts/html/breast-subtypes.html", "Registry data"),
+    ("McCarthy AM, Guan Z, Welch M, et al. Performance of breast cancer risk-assessment models in a large mammography cohort. J Natl Cancer Inst 2020;112(5):489-497.",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7225681/", "Peer-reviewed"),
+    ("Moura T et al. Breast cancer and tumor microenvironment: the crucial role of immune cells. Curr Oncol 2025;32(3):143.",
+     "https://doi.org/10.3390/curroncol32030143", "Peer-reviewed review"),
+]
+OUTCOME_KEYS = ("nelson dr", "seer cancer stat", "mccarthy am", "moura t")   # used to skip a source that is already listed
+
+
+def _outcome_file(num):
+    """Path of the outcome video for a series number such as '01', or None when it has not been uploaded."""
+    return content.find_media(f"rmti_outcome_{num}")
+
+
+def _show_video(path, key):
+    """st.video with closed captions when a .vtt with the same name sits next to the file."""
+    cap = content.find_captions(path)
+    try:
+        if cap:
+            st.video(path, subtitles=cap)
+        else:
+            st.video(path)
+    except TypeError:                       # older Streamlit without the subtitles argument
+        st.video(path)
+        if cap:
+            with open(cap, "rb") as fh:
+                st.download_button("Download closed captions (.vtt)", fh.read(), os.path.basename(cap), "text/vtt", key=f"cc_{key}")
+    if cap:
+        st.caption("Closed captions: use the CC button in the video player.")
+
+
+def _outcome_series(show_paper_note=True):
+    """The ten-part series: videos that are uploaded play with captions, the rest are listed as coming soon."""
+    for num, title, sections, blurb in OUTCOME_SERIES:
+        f = _outcome_file(num)
+        if f:
+            with st.container(border=True):
+                st.markdown(f"**Video {int(num)}: {title}**")
+                st.caption(f"Paper sections: {sections}")
+                _show_video(f, f"out{num}")
+                st.write(blurb)
+        else:
+            st.caption(f"Video {int(num)}: coming soon")
+    if show_paper_note:
+        st.info("Companion to the preprint \"Testing RMTI Against Observed Breast Cancer Outcomes\" (in preparation, not peer reviewed). "
+                "The paper will be linked here when it is posted.")
+
+
 try:                                        # verified citations, narrated scenario values and chapter captions
     import content_oncology as CO
     CO.apply(content)
@@ -145,7 +204,11 @@ def _video(key, label):
 
 def _refs(key):
     rows = []
-    for cite, url, kind in content.CASES[key]["refs"]:
+    refs = list(content.CASES[key]["refs"])
+    if key == "breast":                     # add the outcome-validation sources once; skip any already listed
+        have = " ".join(r[0].lower() for r in refs)
+        refs += [r for r, k in zip(OUTCOME_REFS, OUTCOME_KEYS) if k not in have]
+    for cite, url, kind in refs:
         link = f' <a href="{url}" target="_blank">open</a>' if url else ""
         rows.append(f'<div class="card" style="margin-bottom:.6rem"><p><b>{kind}</b> · {cite}{link}</p></div>')
     st.markdown("".join(rows), unsafe_allow_html=True)
@@ -182,6 +245,7 @@ def case_page(key):
         names.append("Surveillance guidance")
     if key == "breast":
         names.append("Global burden")
+        names.append("Outcome validation")
     names.append("Sources")
     tabs = st.tabs(names)
     it = iter(tabs)
@@ -221,6 +285,10 @@ def case_page(key):
     if key == "breast":
         with next(it):
             _gbd_tab()
+        with next(it):
+            st.markdown("**Does RMTI agree with real outcomes?** This series tests the breast cancer scores on this page against "
+                        "registry survival and published risk-model results.")
+            _outcome_series()
     with next(it):
         _refs(key)
     disclaimer()
@@ -255,15 +323,21 @@ def urban_page():
 
 def videos_page():
     page_header("Video library", "Narrated walkthroughs of the framework and the case studies.", "Case studies")
+    st.subheader("Outcome validation series: testing RMTI against real outcomes")
+    st.caption("Ten short videos that follow the preprint. Videos appear here as they are released.")
+    _outcome_series()
     sets = [m for m in media3d.all_media() if m["ready"]]
     if sets:
         st.subheader("Narrated 3D walkthroughs")
         for m in sets:
             st.markdown(f"**{m['title']}** \u00b7 {m['total_seconds']:.0f} s")
             st.video(m["paths"]["narrated"] or m["urls"]["narrated"])
-    for f in content.all_videos():
-        st.subheader(os.path.basename(f))
-        st.video(f)
+    others = [f for f in content.all_videos() if "rmti_outcome_" not in os.path.basename(f).lower()]
+    if others:
+        st.subheader("Case study videos")
+    for f in others:
+        st.markdown(f"**{os.path.basename(f)}**")
+        _show_video(f, os.path.basename(f))
     disclaimer()
 
 
