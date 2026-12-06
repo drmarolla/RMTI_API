@@ -1,12 +1,12 @@
-RMTI site update, build 2026-11-15 (navy, white and red)
+ALL 3 VIDEOS - ENHANCED 1080p (replace the old files)
+You get 3 zips (Video 1, 2, 3). Unzip all three into the same place; each has a folder "media_upload" with 2 files (mp4 + vtt).
 
-1. Extract this zip (right-click, Extract all).
-2. On GitHub open the repository main page, choose Add file > Upload files, select EVERYTHING inside the extracted folder
-   (Ctrl+A) and drag it in. Folders pages, media and .streamlit land in the right places. Commit.
-3. Streamlit Cloud: open share.streamlit.io, find the app, open its three-dot menu > Settings, set "Main file path" to
-   Home.py and save. (The sidebar currently starts with "app.py": that means the old app is still the entry page.)
-4. Manage app > Reboot app, then refresh the browser with Ctrl+F5.
-
-How to tell it worked: the page at oncoclastics.streamlit.app opens on a navy menu bar with a looping showreel, and the footer
-and the bottom of the Live 4D Lab, Liver Progression 4D and Live Risk Matrix pages say "Build 2026-11-15".
-If you do not see that text, the old file is still in place.
+1. GitHub > drmarolla/RMTI_API > open RMTI_v5_site/RMTI_v5_site/media
+2. Add file > Upload files
+3. Drag the 6 FILES (not the folders) from the three media_upload folders:
+   rmti_outcome_01_why_test_an_index.mp4 / .vtt
+   rmti_outcome_02_the_outcome_test.mp4 / .vtt
+   rmti_outcome_03_what_the_test_exposed.mp4 / .vtt
+   Same names as before, so GitHub replaces the old ones.
+4. Commit changes, wait ~1 min, reboot the app.
+No code change needed. The same 1080p files work for the site and for slides.
