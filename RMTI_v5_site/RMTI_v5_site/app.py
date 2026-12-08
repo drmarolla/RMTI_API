@@ -54,7 +54,6 @@ if os.path.exists(_VIDEO_PATH):
     )
 
 
-
 def P(fn, title, icon, slug, default=False):
     return st.Page(fn, title=title, icon=f":material/{icon}:", url_path=slug, default=default)
 
@@ -138,6 +137,7 @@ PG = {
     "breast": P(cases.breast, "Breast cancer", "favorite", "case-breast"),
     "johnson": P(cases.johnson_page, "HCC pathway (Johnson)", "timeline", "case-hcc-pathway"),
     "lagos": P(urban_cases.lagos, "Lagos, Nigeria", "location_city", "case-lagos"),
+    "new_york": P(urban_cases.new_york, "New York, USA", "location_city", "case-new-york"),
     "lilongwe": P(urban_cases.lilongwe, "Lilongwe, Malawi", "water", "case-lilongwe"),
     "bamako": P(urban_cases.bamako, "Bamako, Mali", "local_hospital", "case-bamako"),
     "nairobi": P(urban_cases.nairobi, "Nairobi, Kenya", "alt_route", "case-nairobi"),
@@ -162,18 +162,9 @@ pg = st.navigation({
     "Interactive models": [PG["models"], PG["live"], PG["m4d"]],
     "Case studies": [PG["library"], PG["videos"]],
     "Oncology case studies": [PG["liver"], PG["lung"], PG["breast"], PG["johnson"]],
-    "Disaster science case studies": [PG["lagos"], PG["lilongwe"], PG["bamako"], PG["nairobi"], PG["dar"], PG["lusaka"], PG["urban"]],
+    "Disaster science case studies": [PG["lagos"], PG["new_york"], PG["lilongwe"], PG["bamako"], PG["nairobi"], PG["dar"], PG["lusaka"], PG["urban"]],
     "Publications & Author": [PG["pubs"], PG["bio"]],
-    "Documentation": [PG["method"], PG["steps"], PG["refs"]],
-    "Platform": [PG["api"]],
+    "Documentation": [PG["method"], PG["steps"], PG["refs"], PG["api"]],
 })
-
-_, b0, b1, b2 = st.columns([3, 2, 1.5, 2])
-if b0.button("Watch the case study", width="stretch", key="top_case"):
-    case_study_dialog()
-if b1.button("Developer API", width="stretch", key="top_dev"):
-    st.switch_page(PG["api"])
-if b2.button("Request API access", type="primary", width="stretch", key="top_req"):
-    developer_api.request_access_dialog()
 
 pg.run()
