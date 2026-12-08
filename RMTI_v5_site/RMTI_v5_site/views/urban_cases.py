@@ -1,4 +1,6 @@
 """Six Sub-Saharan African City Case Studies & 3D Geometric Plane Synthesis."""
+import glob
+import os
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -18,6 +20,16 @@ CITY_SPECS = {
     "Dar es Salaam": ("city_dar.mp4", "Port Corridor · Coastal & BRT Infrastructure", "Sea-level surge and intense monsoon rainfall threaten coastal transit lanes; seawalls and mangrove buffers preserve port-city flow."),
     "Lusaka": ("city_lusaka.mp4", "Plateau City · Aquifer & Drainage Protection", "Seasonal inundation threatens shallow karst aquifers and utilities; lined channels and retention ponds prevent cascading failure."),
 }
+
+
+def _find_media_file(filename: str):
+    """Locate an MP4 file directly in media/ or any nested subfolder."""
+    base_media = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "media"))
+    direct = os.path.join(base_media, filename)
+    if os.path.exists(direct):
+        return direct
+    matches = glob.glob(os.path.join(base_media, "**", filename), recursive=True)
+    return matches[0] if matches else None
 
 
 def city_page(city_name):
@@ -84,106 +96,9 @@ def synthesis_page():
     rows = [{"Priority": r["priority_in_tier"], "City": r["name"], "Asset": content.SIX_CITIES[r["name"]]["asset"], "L": content.SIX_CITIES[r["name"]]["L"], "E": content.SIX_CITIES[r["name"]]["E_sel"], "V": content.SIX_CITIES[r["name"]]["V"], "ρ now": content.SIX_CITIES[r["name"]]["rho_now"], "R now": r["R_now"], "Tier now": short(r["tier_now"]), "ρ after": content.SIX_CITIES[r["name"]].get("rho_after"), "R after": r.get("R_after"), "Tier after": short(r["tier_after"]) if "tier_after" in r else "", "Reduction %": r.get("risk_reduction_pct"), "EAL now": r["EAL_now"], "Equity /1M": r["equity_now_per_1M"]} for r in ranked]
     st.subheader("1. Six-City RMTI Compilation & Priority Ranking Table")
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-
     st.subheader("2. 3D Geometric Risk-Plane Projection (X: Hazard×Exposure · Y: Vulnerability · T: Resilience Trajectory)")
     fig = go.Figure()
-    # White/silver tiled floor at z=0
-    fig.add_trace(go.Surface(x=[[i * 0.1 for i in range(11)] for _ in range(11)], y=[[j * 0.1 for _ in range(11)] for j in range(11)], z=[[0.0] * 11 for _ in range(11)], colorscale=[[0, "#E2E8F0"], [1, "#F8FAFC"]], showscale=False, opacity=0.95, hoverinfo="skip"))
+    fig.add_trace(go.Surface(x=[[i * 0.1 for i in range(11)] for _ in range(11)], y=[[j * 0.1 for i in range(11)] for j in range(11)], z=[[0.0] * 11 for _ in range(11)], colorscale=[[0, "#E2E8F0"], [1, "#F8FAFC"]], showscale=False, opacity=0.95, hoverinfo="skip"))
     for k in range(11):
         v = k * 0.1
         fig.add_trace(go.Scatter3d(x=(0.0, 1.0), y=(v, v), z=(0.002, 0.002), mode="lines", line=dict(color="#64748B", width=1.5), showlegend=False, hoverinfo="skip"))
-        fig.add_trace(go.Scatter3d(x=(v, v), y=(0.0, 1.0), z=(0.002, 0.002), mode="lines", line=dict(color="#64748B", width=1.5), showlegend=False, hoverinfo="skip"))
-    # Upper translucent grey plane (z=0.82) + Red (Baseline) & Gold (Post-Resilience) angled beam planes
-    fig.add_trace(go.Surface(x=[[0.0, 1.0], [0.0, 1.0]], y=[[0.0, 0.0], [1.0, 1.0]], z=[[0.82, 0.82], [0.82, 0.82]], colorscale=[[0, "rgba(148,163,184,0.32)"], [1, "rgba(148,163,184,0.32)"]], showscale=False, name="Upper Trajectory Plane (T)"))
-    fig.add_trace(go.Surface(x=[[0.0, 1.0], [0.0, 1.0]], y=[[0.0, 0.0], [1.0, 1.0]], z=[[0.82, 0.82], [0.82, 0.82]], colorscale=[[0, "rgba(148,163,184,0.32)"], [1, "rgba(148,163,184,0.32)"]], showscale=False, name="Upper Trajectory Plane (T)"))
-    fig.add_trace(go.Surface(x=[[0.18, 0.18], [0.78, 0.78]], y=[[0.0, 1.0], [0.0, 1.0]], z=[[0.82, 0.82], [0.02, 0.02]], colorscale=[[0, "rgba(220,38,38,0.72)"], [1, "rgba(220,38,38,0.72)"]], showscale=False, name="Baseline Risk Wedge (Red)"))
-    fig.add_trace(go.Surface(x=[[0.36, 0.36], [0.92, 0.92]], y=[[0.0, 1.0], [0.0, 1.0]], z=[[0.82, 0.82], [0.02, 0.02]], colorscale=[[0, "rgba(234,179,8,0.58)"], [1, "rgba(234,179,8,0.58)"]], showscale=False, name="Post-Resilience Wedge (Gold)"))
-    fig.add_trace(go.Scatter3d(x=(0.0, 1.06), y=(0.0, 0.0), z=(0.01, 0.01), mode="lines+text", text=("", "X"), textfont=dict(color="#EF4444", size=14), line=dict(color="#EF4444", width=8), name="X: Hazard×Exposure"))
-    fig.add_trace(go.Scatter3d(x=(0.0, 0.0), y=(0.0, 1.06), z=(0.01, 0.01), mode="lines+text", text=("", "Y"), textfont=dict(color="#22C55E", size=14), line=dict(color="#22C55E", width=8), name="Y: Vulnerability"))
-    fig.add_trace(go.Scatter3d(x=(0.0, 0.0), y=(0.0, 0.0), z=(0.0, 0.96), mode="lines+text", text=("", "T"), textfont=dict(color="#FFFFFF", size=14), line=dict(color="#E2E8F0", width=5), name="T: Resilience Trajectory"))
-    fig.add_trace(go.Cone(x=(1.06, 0.0, 0.0), y=(0.0, 1.06, 0.0), z=(0.01, 0.01, 0.96), u=(0.07, 0.0, 0.0), v=(0.0, 0.07, 0.0), w=(0.0, 0.0, 0.07), sizemode="absolute", sizeref=0.06, showscale=False, colorscale=[[0, "#FFFFFF"], [1, "#FFFFFF"]], showlegend=False, hoverinfo="skip"))
-    for city, p in content.SIX_CITIES.items():
-        le, v, r0 = round(p["L"] * p["E_sel"], 3), p["V"], p["rho_now"]
-        r1 = p.get("rho_after", min(0.85, r0 + 0.25))
-        fig.add_trace(go.Scatter3d(x=(le, le, le), y=(v, v, v), z=(0.0, r0, r1), mode="lines+markers+text", text=("", "", city), textposition="top center", textfont=dict(color="#FFFFFF", size=11), line=dict(color="#FFFFFF", width=3, dash="dash"), marker=dict(size=(4, 6, 8), color=("#94A3B8", "#EF4444", "#22C55E")), showlegend=False))
-    fig.update_layout(height=600, paper_bgcolor="#05070B", font=dict(color="#F8FAFC"), margin=dict(l=0, r=0, t=10, b=0), scene=dict(bgcolor="#05070B", xaxis=dict(visible=False, range=[0, 1.15]), yaxis=dict(visible=False, range=[0, 1.15]), zaxis=dict(visible=False, range=[0, 1.05]), camera=dict(eye=dict(x=1.55, y=-1.55, z=0.82))))
-    st.plotly_chart(fig, use_container_width=True)
-    disclaimer()
-
-
-def lagos(): city_page("Lagos")
-def lilongwe(): city_page("Lilongwe")
-def bamako(): city_page("Bamako")
-def nairobi(): city_page("Nairobi")
-def dar_es_salaam(): city_page("Dar es Salaam")
-def lusaka(): city_page("Lusaka")
-NEW_YORK_VTT = """WEBVTT
-
-00:00:00.000 --> 00:00:16.000
-[New York City · ISO 31000 Risk Assessment | N = 8,800,000 · C = 5]
-L = 0.850 · E = 0.820 · V = 0.580 · Baseline ρ = 0.450 -> R_now = 0.222 (Tier 3: High · Mitigate).
-
-00:00:16.000 --> 00:00:32.000
-[ISO 22301 Business Continuity Intervention | ρ: 0.450 -> 0.720]
-ESCR coastal barriers + hospital microgrids -> R_after = 0.113 (-49.1%) -> Tier 2 (Moderate · Prevent).
-"""
-
-
-def new_york():
-    import os
-    import plotly.graph_objects as go
-    import streamlit as st
-    import content
-    from engine import core
-    from rmti_ui import add_tier_bands, badge, disclaimer, page_header, style_fig
-
-    cfg = content.BOOK_MEGACITIES["New York"]
-    res = core.assess(cfg["N"], cfg["L"], cfg["E_sel"], cfg["V"], cfg["rho_now"], cfg["rho_after"], cfg["C"])
-
-    page_header(
-        "New York City — Climate Health & Continuity Case Study",
-        "ISO 31000 risk assessment and ISO 22301 business continuity adaptation mapped onto R = L · E · V · (1 − ρ).",
-        "Climate Health Risks in Megacities",
-    )
-
-    col_vid, col_viz = st.columns([1.15, 1], gap="large")
-    with col_vid:
-        with st.container(border=True):
-            st.markdown("#### 3D Guided Illustration (Google Flow)")
-            vid_path = os.path.join(os.path.dirname(__file__), "..", "media", cfg["video_file"])
-            if os.path.exists(vid_path):
-                st.video(vid_path, subtitles=NEW_YORK_VTT)
-            else:
-                st.info(f"Place `{cfg['video_file']}` inside `media/` to activate synchronized 3D playback.")
-
-    with col_viz:
-        with st.container(border=True):
-            st.markdown("#### Live RMTI Tier Transition")
-            m1, m2, m3 = st.columns(3)
-            m1.metric("R now (ISO 31000)", f"{res['R_now']:.3f}")
-            m2.metric("R after (ISO 22301)", f"{res['R_after']:.3f}", f"{-res['risk_reduction_pct']:.1f}%", delta_color="inverse")
-            m3.metric("EAL now → after", f"{res['EAL_now']:.3f} → {res['EAL_after']:.3f}")
-
-            st.markdown(f"**Baseline:** {badge(res['tier_now'])} &nbsp;→&nbsp; **Post-ISO 22301:** {badge(res['tier_after'])}", unsafe_allow_html=True)
-
-            fig = go.Figure()
-            add_tier_bands(fig)
-            fig.add_bar(
-                x=["Baseline (ISO 31000)", "Continuity Upgrade (ISO 22301)"],
-                y=[res["R_now"], res["R_after"]],
-                marker_color=["#F59E0B", "#38BDF8"],
-            )
-            fig.update_layout(yaxis_title="Residual Risk R", yaxis_range=[0, 0.50])
-            st.plotly_chart(style_fig(fig, 280), width="stretch")
-
-    c1, c2 = st.columns(2, gap="large")
-    with c1:
-        with st.container(border=True):
-            st.markdown("**ISO 31000:2018 Risk Assessment Mapping**")
-            st.write(cfg["iso_31000"])
-    with c2:
-        with st.container(border=True):
-            st.markdown("**ISO 22301:2019 Continuity & Resilience (ρ) Mapping**")
-            st.write(cfg["iso_22301"])
-
-    disclaimer()
