@@ -1,4 +1,4 @@
-"""Six Sub-Saharan African City Case Studies & 3D Geometric Plane Synthesis."""
+"""Urban Case Studies (Book Megacities + Six-City Cohort) & 3D Geometric Plane Synthesis."""
 import glob
 import os
 import pandas as pd
