@@ -117,3 +117,73 @@ def bamako(): city_page("Bamako")
 def nairobi(): city_page("Nairobi")
 def dar_es_salaam(): city_page("Dar es Salaam")
 def lusaka(): city_page("Lusaka")
+NEW_YORK_VTT = """WEBVTT
+
+00:00:00.000 --> 00:00:16.000
+[New York City · ISO 31000 Risk Assessment | N = 8,800,000 · C = 5]
+L = 0.850 · E = 0.820 · V = 0.580 · Baseline ρ = 0.450 -> R_now = 0.222 (Tier 3: High · Mitigate).
+
+00:00:16.000 --> 00:00:32.000
+[ISO 22301 Business Continuity Intervention | ρ: 0.450 -> 0.720]
+ESCR coastal barriers + hospital microgrids -> R_after = 0.113 (-49.1%) -> Tier 2 (Moderate · Prevent).
+"""
+
+
+def new_york():
+    import os
+    import plotly.graph_objects as go
+    import streamlit as st
+    import content
+    from engine import core
+    from rmti_ui import add_tier_bands, badge, disclaimer, page_header, style_fig
+
+    cfg = content.BOOK_MEGACITIES["New York"]
+    res = core.assess(cfg["N"], cfg["L"], cfg["E_sel"], cfg["V"], cfg["rho_now"], cfg["rho_after"], cfg["C"])
+
+    page_header(
+        "New York City — Climate Health & Continuity Case Study",
+        "ISO 31000 risk assessment and ISO 22301 business continuity adaptation mapped onto R = L · E · V · (1 − ρ).",
+        "Climate Health Risks in Megacities",
+    )
+
+    col_vid, col_viz = st.columns([1.15, 1], gap="large")
+    with col_vid:
+        with st.container(border=True):
+            st.markdown("#### 3D Guided Illustration (Google Flow)")
+            vid_path = os.path.join(os.path.dirname(__file__), "..", "media", cfg["video_file"])
+            if os.path.exists(vid_path):
+                st.video(vid_path, subtitles=NEW_YORK_VTT)
+            else:
+                st.info(f"Place `{cfg['video_file']}` inside `media/` to activate synchronized 3D playback.")
+
+    with col_viz:
+        with st.container(border=True):
+            st.markdown("#### Live RMTI Tier Transition")
+            m1, m2, m3 = st.columns(3)
+            m1.metric("R now (ISO 31000)", f"{res['R_now']:.3f}")
+            m2.metric("R after (ISO 22301)", f"{res['R_after']:.3f}", f"{-res['risk_reduction_pct']:.1f}%", delta_color="inverse")
+            m3.metric("EAL now → after", f"{res['EAL_now']:.3f} → {res['EAL_after']:.3f}")
+
+            st.markdown(f"**Baseline:** {badge(res['tier_now'])} &nbsp;→&nbsp; **Post-ISO 22301:** {badge(res['tier_after'])}", unsafe_allow_html=True)
+
+            fig = go.Figure()
+            add_tier_bands(fig)
+            fig.add_bar(
+                x=["Baseline (ISO 31000)", "Continuity Upgrade (ISO 22301)"],
+                y=[res["R_now"], res["R_after"]],
+                marker_color=["#F59E0B", "#38BDF8"],
+            )
+            fig.update_layout(yaxis_title="Residual Risk R", yaxis_range=[0, 0.50])
+            st.plotly_chart(style_fig(fig, 280), width="stretch")
+
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
+        with st.container(border=True):
+            st.markdown("**ISO 31000:2018 Risk Assessment Mapping**")
+            st.write(cfg["iso_31000"])
+    with c2:
+        with st.container(border=True):
+            st.markdown("**ISO 22301:2019 Continuity & Resilience (ρ) Mapping**")
+            st.write(cfg["iso_22301"])
+
+    disclaimer()
