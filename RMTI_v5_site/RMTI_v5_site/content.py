@@ -149,3 +149,19 @@ HCC_GUIDE = dict(
            ("Outcome stakes", "US 5-year survival with HCC is about 22%, and under 10% when found after symptoms. Very early disease can be cured.")],
     tests=[("Ultrasound, any stage", "60–80%", ">90%"), ("Ultrasound, early stage", "45–60%", "n/a"), ("AFP alone (HCV)", "47–64%", "82–95%")],
 )
+BOOK_MEGACITIES = {
+    "New York": dict(
+        N=8_800_000,
+        L=0.850,
+        E_sel=0.820,
+        V=0.580,
+        rho_now=0.450,
+        rho_after=0.720,
+        C=5,
+        country="USA",
+        hazards="Coastal storm surge / urban heat island / power-health grid cascading risk",
+        iso_31000="Clause 6.3–6.5: High coastal & heat exposure (E=0.82) across 8.8M residents; C=5 mass-morbidity & critical infrastructure threshold.",
+        iso_22301="Clause 8.2–8.4: BIA-driven hospital microgrid islanding, ESCR coastal barriers, and Cool Neighborhoods hubs (ρ: 0.45 → 0.72).",
+        video_file="rmti_megacity_new_york.mp4",
+    ),
+}
