@@ -198,11 +198,11 @@ Research prototype · Climate Health Risks in Megacities · Not for emergency de
 def new_york():
     cfg = content.BOOK_MEGACITIES["New York"]
     res = core.assess(cfg["N"], cfg["L"], cfg["E_sel"], cfg["V"], cfg["rho_now"], cfg["rho_after"], cfg["C"])
-    page_header("New York City — Climate Health & Continuity Case Study", "ISO 31000 risk assessment and ISO 22301 business continuity adaptation mapped onto R = L · E · V · (1 − ρ).", "Climate Health Risks in Megacities")
+    page_header("New York City — Urban Health Risks & Continuity Case Study", "ISO 31000 risk assessment and ISO 22301 business continuity adaptation mapped onto RMTI = R = L · E · V · (1 − ρ).", "Climate Health Risks in Megacities")
     col_vid, col_viz = st.columns([1.15, 1], gap="large")
     with col_vid:
         with st.container(border=True):
-            st.markdown("#### Megacity Climate-Health & Continuity Series · Episode I: New York City")
+            st.markdown("#### Megacity Urban-Health & Continuity Series · Episode I: New York City")
             vid_path = _find_media_file(cfg["video_file"])
             if vid_path:
                 st.video(vid_path, subtitles=NEW_YORK_VTT)
@@ -220,4 +220,5 @@ def new_york():
     with c2:
         with st.container(border=True): st.markdown("**ISO 22301:2019 Continuity & Resilience (ρ) Mapping**"); st.write(cfg["iso_22301"])
     disclaimer()
+
 
