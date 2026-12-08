@@ -81,7 +81,6 @@ def synthesis_page():
         v = k * 0.1
         fig.add_trace(go.Scatter3d(x=(0.0, 1.0), y=(v, v), z=(0.002, 0.002), mode="lines", line=dict(color="#64748B", width=1.5), showlegend=False, hoverinfo="skip"))
         fig.add_trace(go.Scatter3d(x=(v, v), y=(0.0, 1.0), z=(0.002, 0.002), mode="lines", line=dict(color="#64748B", width=1.5), showlegend=False, hoverinfo="skip"))$f = "C:\Users\cesar\Documents\GitHub\oncoclastics-new\RMTI_v5_site\RMTI_v5_site\views\urban_cases.py"
-@'
 import glob, os, pandas as pd, plotly.graph_objects as go, streamlit as st, streamlit.components.v1 as components
 import content
 from engine import core, short
